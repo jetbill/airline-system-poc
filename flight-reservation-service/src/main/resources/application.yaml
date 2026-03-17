@@ -1,0 +1,31 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: flight-reservation-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/reservation_db
+    username: res_user
+    password: res_password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  cloud:
+    stream:
+      kafka:
+        binder:
+          brokers: localhost:9092
+      bindings:
+        # Canal de salida para publicar eventos
+        reservationEvents-out-0:
+          destination: flight-reservations
+          content-type: application/json
+
+
+
+# Configuración personalizada para JWT
+jwt:
+  secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+  expiration: 86400000 # 1 día en milisegundos

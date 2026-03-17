@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: order-processing-service
+  datasource:
+    # Apuntamos al puerto 5433 que definimos en el docker-compose para la segunda BD
+    url: jdbc:postgresql://localhost:5433/order_db
+    username: ord_user
+    password: ord_password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  cloud:
+    stream:
+      kafka:
+        binder:
+          brokers: localhost:9092
+      bindings:
+        # Canal de ENTRADA para consumir eventos (El nombre debe tener el sufijo -in-0)
+        processReservation-in-0:
+          destination: flight-reservations
+          group: order-processing-group # Importante para evitar que varios nodos consuman el mismo mensaje
+          content-type: application/json
+
+server:
+  port: 8081 # Correrá en un puerto diferente al de reservas (8080)
